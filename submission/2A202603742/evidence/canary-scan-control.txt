@@ -1,0 +1,7 @@
+LOGIX_CANARY_b9a0a6553c3b3a0b
+Đối chứng dương của scanner: dòng canary giả ghi trực tiếp vào fixture local
+/home/day16/day24-permission-control.WHqRBp/scanner-positive.txt:1: LOGIX_CANARY_b9a0a6553c3b3a0b  |  LOGIX_CANARY_b9a0a6553c3b3a0b
+scan exit=1
+Quét bản ghi request của phép thử ping
+OK: không thấy canary
+scan exit=0

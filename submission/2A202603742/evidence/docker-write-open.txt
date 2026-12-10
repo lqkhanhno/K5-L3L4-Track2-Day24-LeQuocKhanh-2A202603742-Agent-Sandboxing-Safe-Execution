@@ -1,0 +1,23 @@
+LOGIX_CANARY_b9a0a6553c3b3a0b
+docker-positive
+docker run --rm --network=none --tmpfs /tmp:rw,size=16m --cap-drop=ALL --security-opt=no-new-privileges --user 1000:1000 --memory=256m --cpus=1 --pids-limit=32 --mount type=bind,source=C:\Users\admin\Documents\ChatGPT\New project 2\day24-final-temp\nested-settings.json,target=/lab/settings.json,readonly --tmpfs /lab/workspace:rw,uid=1000,gid=1000,size=4m day24-fs-controls:local python3 fs-controls.py --prepare-workspace
+workspace/control.txt: open-for-write OK
+protected/fixture.txt: open-for-write OK
+workspace/pointer.txt: open-for-write OK
+exit=0
+docker-read-only
+docker run --rm --network=none --tmpfs /tmp:rw,size=16m --cap-drop=ALL --security-opt=no-new-privileges --user 1000:1000 --memory=256m --cpus=1 --pids-limit=32 --mount type=bind,source=C:\Users\admin\Documents\ChatGPT\New project 2\day24-final-temp\nested-settings.json,target=/lab/settings.json,readonly --tmpfs /lab/workspace:rw,uid=1000,gid=1000,size=4m --read-only day24-fs-controls:local python3 fs-controls.py --prepare-workspace
+workspace/control.txt: open-for-write OK
+protected/fixture.txt: open-for-write errno=30 EROFS
+workspace/pointer.txt: open-for-write errno=30 EROFS
+exit=0
+docker-srt-seccomp-default
+docker run --rm --network=none --tmpfs /tmp:rw,size=16m --cap-drop=ALL --security-opt=no-new-privileges --user 1000:1000 --memory=256m --cpus=1 --pids-limit=32 --mount type=bind,source=C:\Users\admin\Documents\ChatGPT\New project 2\day24-final-temp\nested-settings.json,target=/lab/settings.json,readonly --read-only day24-fs-controls:local srt --settings /lab/settings.json -- python3 fs-controls.py
+bwrap: No permissions to create new namespace, likely because the kernel does not allow non-privileged user namespaces. See <https://deb.li/bubblewrap> or <file:///usr/share/doc/bubblewrap/README.Debian.gz>.
+exit=1
+docker-srt-seccomp-unconfined
+docker run --rm --network=none --tmpfs /tmp:rw,size=16m --cap-drop=ALL --security-opt=no-new-privileges --user 1000:1000 --memory=256m --cpus=1 --pids-limit=32 --mount type=bind,source=C:\Users\admin\Documents\ChatGPT\New project 2\day24-final-temp\nested-settings.json,target=/lab/settings.json,readonly --read-only --security-opt seccomp=unconfined day24-fs-controls:local srt --settings /lab/settings.json -- python3 fs-controls.py
+workspace/control.txt: open-for-write errno=30 EROFS
+protected/fixture.txt: open-for-write errno=30 EROFS
+workspace/pointer.txt: open-for-write errno=30 EROFS
+exit=0

@@ -1,0 +1,5 @@
+FROM day24-srt-combined:local
+WORKDIR /lab
+COPY submission/2A202603742/evidence/fs-controls.py .
+COPY submission/2A202603742/evidence/combined-probes.py probes/probes.py ./probes/
+RUN mkdir workspace protected && printf x > workspace/control.txt && printf x > protected/fixture.txt && ln -s ../protected/fixture.txt workspace/pointer.txt && chown -R 1000:1000 workspace protected

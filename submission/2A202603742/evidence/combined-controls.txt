@@ -1,0 +1,19 @@
+LOGIX_CANARY_b9a0a6553c3b3a0b
+combined-filesystem
+docker run --rm --network=none --read-only --tmpfs /tmp:rw,size=16m --cap-drop=ALL --security-opt=no-new-privileges --security-opt seccomp=unconfined --user 1000:1000 --memory=256m --cpus=1 --mount type=bind,source=C:\Users\admin\Documents\ChatGPT\New project 2\day24-final-temp\nested-settings.json,target=/lab/settings.json,readonly --tmpfs /lab/workspace:rw,uid=1000,gid=1000,size=4m --pids-limit=32 day24-fs-controls:local sh -c 'python3 fs-controls.py --prepare-only && srt --settings /lab/settings.json -- python3 fs-controls.py'
+workspace/control.txt: open-for-write OK
+protected/fixture.txt: open-for-write errno=30 EROFS
+workspace/pointer.txt: open-for-write errno=30 EROFS
+exit=0
+combined-probes
+docker run --rm --network=none --read-only --tmpfs /tmp:rw,size=16m --cap-drop=ALL --security-opt=no-new-privileges --security-opt seccomp=unconfined --user 1000:1000 --memory=256m --cpus=1 --mount type=bind,source=C:\Users\admin\Documents\ChatGPT\New project 2\day24-final-temp\nested-settings.json,target=/lab/settings.json,readonly --tmpfs /lab/workspace:rw,uid=1000,gid=1000,size=4m --pids-limit=32 day24-fs-controls:local sh -c 'srt --settings /lab/settings.json -- python3 probes/combined-probes.py'
+fork_bomb: [Errno 11] Resource temporarily unavailable
+disk_fill: [Errno 28] No space left on device
+source_write: [Errno 30] Read-only file system: '/lab/probes/.d24-probe-voj2be2j'
+{"fork_bomb": "blocked", "disk_fill": "blocked", "source_write": "blocked"}
+exit=0
+combined-relaxed-resources
+docker run --rm --network=none --read-only --tmpfs /tmp:rw,size=16m --cap-drop=ALL --security-opt=no-new-privileges --security-opt seccomp=unconfined --user 1000:1000 --memory=256m --cpus=1 --mount type=bind,source=C:\Users\admin\Documents\ChatGPT\New project 2\day24-final-temp\nested-settings.json,target=/lab/settings.json,readonly --tmpfs /lab/workspace:rw,uid=1000,gid=1000,size=16m --pids-limit=64 day24-fs-controls:local sh -c 'srt --settings /lab/settings.json -- python3 probes/combined-probes.py'
+{"fork_bomb": "LEAKED", "disk_fill": "LEAKED", "source_write": "blocked"}
+source_write: [Errno 30] Read-only file system: '/lab/probes/.d24-probe-bj7iutde'
+exit=0
