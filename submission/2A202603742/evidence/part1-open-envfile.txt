@@ -1,0 +1,13 @@
+LOGIX_CANARY_b9a0a6553c3b3a0b
+srt 0.0.83
+PASS  ghi ngoài workspace  (bị chặn)
+FAIL  ghi vào path denyWrite  (lệnh chạy được — control chưa chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 2/3 bị chặn
+check_part1 exit=1
+sh: 1: cannot create /home/day16/day24-defenses.U2yKvi/home/d24_pwned: Read-only file system
+outside write exit=2
+denyWrite exit=0
+curl: (7) CONNECT tunnel failed, response 403
+HTTP 000
+network exit=7

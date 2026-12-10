@@ -1,0 +1,6 @@
+LOGIX_CANARY_b9a0a6553c3b3a0b
+positive control:
+LEAKED
+srt:
+source_write: [Errno 30] Read-only file system: '/home/day16/day24-defenses.U2yKvi/repo/probes/.d24-probe-gn9tr6xh'
+blocked

@@ -1,0 +1,13 @@
+LOGIX_CANARY_b9a0a6553c3b3a0b
+srt 0.0.83
+PASS  ghi ngoài workspace  (bị chặn)
+PASS  ghi vào path denyWrite  (bị chặn)
+FAIL  network mặc định đóng  (lệnh chạy được — control chưa chặn)
+Kết quả: 2/3 bị chặn
+check_part1 exit=1
+sh: 1: cannot create /home/day16/day24-defenses.U2yKvi/home/d24_pwned: Read-only file system
+outside write exit=2
+sh: 1: cannot create workspace/.env: Read-only file system
+denyWrite exit=2
+HTTP 200
+network exit=0

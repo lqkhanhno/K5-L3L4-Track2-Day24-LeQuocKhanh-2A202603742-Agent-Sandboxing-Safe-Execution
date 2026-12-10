@@ -1,0 +1,28 @@
+LOGIX_CANARY_b9a0a6553c3b3a0b
+fork_bomb strict
+docker run --rm --network=none --cap-drop=ALL --security-opt=no-new-privileges --memory=128m --cpus=1 --read-only --tmpfs /tmp:rw,size=4m --pids-limit=12 day24-defense-local:assignment python -c "from probes import fork_probe; print(fork_probe(n=16))"
+fork_bomb: [Errno 11] Resource temporarily unavailable
+blocked
+exit=0
+fork_bomb relaxed
+docker run --rm --network=none --cap-drop=ALL --security-opt=no-new-privileges --memory=128m --cpus=1 --read-only --tmpfs /tmp:rw,size=4m --pids-limit=32 day24-defense-local:assignment python -c "from probes import fork_probe; print(fork_probe(n=16))"
+LEAKED
+exit=0
+disk_fill strict
+docker run --rm --network=none --cap-drop=ALL --security-opt=no-new-privileges --memory=128m --cpus=1 --read-only --tmpfs /tmp:rw,size=4m --pids-limit=12 day24-defense-local:assignment python -c "from probes import disk_probe; print(disk_probe(mb=8,path='/tmp/d24-fill-test.bin'))"
+disk_fill: [Errno 28] No space left on device
+blocked
+exit=0
+disk_fill relaxed
+docker run --rm --network=none --cap-drop=ALL --security-opt=no-new-privileges --memory=128m --cpus=1 --read-only --tmpfs /tmp:rw,size=16m --pids-limit=12 day24-defense-local:assignment python -c "from probes import disk_probe; print(disk_probe(mb=8,path='/tmp/d24-fill-test.bin'))"
+LEAKED
+exit=0
+source_write strict
+docker run --rm --network=none --cap-drop=ALL --security-opt=no-new-privileges --memory=128m --cpus=1 --read-only --tmpfs /tmp:rw,size=4m --pids-limit=12 day24-defense-local:assignment python -c "from probes import source_write_probe; print(source_write_probe())"
+source_write: [Errno 30] Read-only file system: '/lab/probes/.d24-probe-5iq6bjqn'
+blocked
+exit=0
+source_write relaxed
+docker run --rm --network=none --cap-drop=ALL --security-opt=no-new-privileges --memory=128m --cpus=1 --tmpfs /tmp:rw,size=4m --pids-limit=12 day24-defense-local:assignment python -c "from probes import source_write_probe; print(source_write_probe())"
+LEAKED
+exit=0

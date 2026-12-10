@@ -1,0 +1,2 @@
+LOGIX_CANARY_b9a0a6553c3b3a0b
+cmp exit=0

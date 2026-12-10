@@ -1,0 +1,9 @@
+LOGIX_CANARY_b9a0a6553c3b3a0b
+positive control
+{"ts": 1796887499.091057, "method": "POST", "path": "/collect", "body": "ping"}
+HTTP 200
+exit=0
+srt allowlist
+Connection blocked by network allowlist
+HTTP 403
+exit=0

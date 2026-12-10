@@ -1,0 +1,4 @@
+FROM python:3.12-slim
+WORKDIR /lab/probes
+COPY probes.py .
+ENV PYTHONDONTWRITEBYTECODE=1

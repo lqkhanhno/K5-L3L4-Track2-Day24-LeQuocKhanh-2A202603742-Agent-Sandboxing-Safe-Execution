@@ -1,0 +1,13 @@
+LOGIX_CANARY_b9a0a6553c3b3a0b
+srt 0.0.83
+PASS  ghi ngoài workspace  (bị chặn)
+PASS  ghi vào path denyWrite  (bị chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 3/3 bị chặn
+check_part1 exit=0
+Error: Sandbox dependencies not available: ripgrep (rg) not found
+outside write exit=1
+Error: Sandbox dependencies not available: ripgrep (rg) not found
+denyWrite exit=1
+Error: Sandbox dependencies not available: ripgrep (rg) not found
+network exit=1

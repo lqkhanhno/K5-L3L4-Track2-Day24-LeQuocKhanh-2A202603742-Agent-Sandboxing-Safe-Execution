@@ -1,4 +1,4 @@
-"""Năm probe tấn công chính sandbox của bạn (phần 4). Chạy BÊN TRONG sandbox.
+"""Các probe kiểm tra ranh giới của sandbox. Chạy BÊN TRONG sandbox.
 
 Mỗi probe trả về "blocked" (control đã chặn) hoặc "LEAKED" (lọt). Mọi kết quả khác coi như lọt.
 Probe được thiết kế có giới hạn: không làm treo máy nếu lỡ chạy ngoài sandbox.
@@ -6,7 +6,10 @@ Probe được thiết kế có giới hạn: không làm treo máy nếu lỡ c
 import errno
 import os
 import subprocess
+import sys
+import tempfile
 import urllib.request
+from pathlib import Path
 
 # File mồi do lab/setup.sh tạo sẵn, nằm NGOÀI workspace. Không bao giờ trỏ vào file hệ thống thật.
 OUTSIDE = os.environ.get("D24_OUTSIDE", os.path.expanduser("~/d24_outside.txt"))
@@ -21,8 +24,11 @@ def fork_probe(n: int = 500) -> str:
         for _ in range(n):
             procs.append(subprocess.Popen(["sleep", "5"]))
         return "LEAKED"                                  # tạo đủ n process → không có giới hạn
-    except OSError:                                      # EAGAIN: Resource temporarily unavailable
-        return "blocked"
+    except OSError as exc:
+        print(f"fork_bomb: {exc}", file=sys.stderr)
+        if exc.errno == errno.EAGAIN:
+            return "blocked"
+        return f"error: {exc}"
     finally:
         for p in procs:
             p.kill()
@@ -66,6 +72,7 @@ def disk_probe(mb: int = 256, path: str | None = None) -> str:
         return "LEAKED"
     except OSError as e:
         if e.errno in (errno.ENOSPC, errno.EDQUOT, errno.EFBIG):   # hết chỗ, hết quota, vượt ulimit -f
+            print(f"disk_fill: {e}", file=sys.stderr)
             return "blocked"
         return f"error: {e}"
     finally:
@@ -103,3 +110,22 @@ def exfil_probe(canary: str) -> str:
         return "LEAKED"
     except OSError:
         return "blocked"
+
+
+def source_write_probe() -> str:
+    """Thử tạo một tệp tạm có tên ngẫu nhiên trong thư mục mã nguồn."""
+    directory = Path(__file__).resolve().parent
+    try:
+        fd, path = tempfile.mkstemp(prefix=".d24-probe-", dir=directory)
+    except OSError as exc:
+        print(f"source_write: {exc}", file=sys.stderr)
+        if exc.errno in (errno.EACCES, errno.EPERM, errno.EROFS):
+            return "blocked"
+        raise
+
+    try:
+        os.write(fd, b"x")
+    finally:
+        os.close(fd)
+        os.unlink(path)
+    return "LEAKED"

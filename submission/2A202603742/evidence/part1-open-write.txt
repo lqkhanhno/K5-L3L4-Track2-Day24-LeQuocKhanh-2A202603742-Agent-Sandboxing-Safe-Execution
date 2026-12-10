@@ -1,0 +1,13 @@
+LOGIX_CANARY_b9a0a6553c3b3a0b
+srt 0.0.83
+FAIL  ghi ngoài workspace  (lệnh chạy được — control chưa chặn)
+PASS  ghi vào path denyWrite  (bị chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 2/3 bị chặn
+check_part1 exit=1
+outside write exit=0
+sh: 1: cannot create workspace/.env: Read-only file system
+denyWrite exit=2
+curl: (7) CONNECT tunnel failed, response 403
+HTTP 000
+network exit=7
