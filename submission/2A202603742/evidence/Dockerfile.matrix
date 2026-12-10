@@ -1,0 +1,3 @@
+FROM day24-fs-controls:local
+WORKDIR /lab
+COPY hardlink-fixture.py loopback-control.py ./
