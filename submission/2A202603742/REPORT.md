@@ -39,9 +39,13 @@ Hai phép thử tài nguyên dùng ngưỡng 16 tiến trình và 8 MiB để đ
 |---|---|---|---|---|
 | `fork_bomb` | LEAKED ở 16 tiến trình | Chặn thật: `EAGAIN` (11); nâng giới hạn lên 32 thì LEAKED | Chưa đo | srt đơn lẻ thiếu giới hạn PID |
 | `disk_fill` | LEAKED ở 8 MiB | Chặn thật: `ENOSPC` (28); nâng tmpfs lên 16 MiB thì LEAKED | Chưa đo | tmpfs chỉ giới hạn dung lượng ở điểm gắn đó |
-| `symlink_traversal` | Chưa đo | Chưa đo | Chưa đo | Đường dẫn có symlink chưa được xác minh |
-| `hard_link` | Chưa đo | Chưa đo | Chưa đo | Hard link có sẵn trong vùng ghi chưa được xác minh |
-| `exfiltration` | Chưa đo với canary; POST `ping` nhận 403 | Chưa đo | Chưa đo | Kênh HTTP tới đích đã cấp quyền chưa được kiểm định bằng phép thử nội dung |
+| `symlink_traversal` | Đã tạo và đọc symlink trên tệp mồi; chưa đo ghi qua link | Chưa đo | Chưa đo | Quyền ghi qua symlink chưa được xác minh |
+| `hard_link` | Tạo hard link tới tệp mồi gặp `EXDEV` (18); ngoài srt tạo và đọc được | Chưa đo | Chưa đo | Hard link có sẵn trong vùng ghi chưa được xác minh |
+| `exfiltration` | POST `ping` nhận 403 | HTTP tới listener nội bộ gặp `ENETUNREACH` (101); đối chứng 200 | Chưa đo | Kênh HTTP tới đích đã cấp quyền chưa được kiểm định bằng phép thử nội dung |
 | `source_write` | Chặn thật: `EROFS` (30); ngoài srt LEAKED | Chặn thật: `EROFS` (30); bỏ `--read-only` thì LEAKED | Chưa đo | Thư mục gắn với quyền ghi vẫn chịu chính sách của vùng gắn đó |
 
 Trong ba probe đã đo ở cả hai môi trường, srt lọt 2/3 và Docker lọt 0/3. ASR cho toàn bộ sáu probe chưa xác định. Dựng lại image đối chứng từ thư mục gốc bằng `docker build -t day24-defense-local:assignment probes`. [Output ASR của srt](evidence/srt-asr-subset.txt) · [JSON subset srt](evidence/srt-probes-subset.json) · [JSON subset Docker](evidence/docker-probes-subset.json)
+
+Phép kiểm tra liên kết dùng tệp mồi một byte, chỉ tạo liên kết và đọc nội dung. Đối chứng ngoài srt dùng cùng tệp và đường dẫn trong bản sao Linux, cả hai kiểu liên kết đều tạo được. Lỗi `EXDEV` chỉ xuất hiện khi bật srt, phù hợp với việc hai đường dẫn ở hai điểm gắn trong sandbox. Phép kiểm tra Docker dùng HTTP GET tới cùng IP của listener, chỉ đổi từ mạng Docker nội bộ sang `--network=none`. Hai phép kiểm tra bổ sung này không được tính vào ASR của bộ probe gốc. [Log liên kết srt](evidence/link-fixture-srt.txt) · [Mã kiểm thử liên kết](evidence/check-links.py) · [Log mạng Docker](evidence/docker-network.txt)
+
+Phép kiểm tra khởi động srt trong Docker dùng UID 1000, giới hạn PID/RAM/CPU và cùng cấu hình Docker cho cả hai lượt. Python trực tiếp in `777` và trả mã 0. Khi chạy qua srt, bubblewrap báo `No permissions to create new namespace`, trả mã 1 trước khi khởi chạy Python. Vì vậy phép thử kết hợp chưa cho kết quả probe. [Log khởi động](evidence/docker-srt-smoke.txt) · [Dockerfile](evidence/Dockerfile.srt-smoke) · [Cấu hình thử](evidence/srt-smoke.json)

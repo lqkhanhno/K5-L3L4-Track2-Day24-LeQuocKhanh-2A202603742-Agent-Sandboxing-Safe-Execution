@@ -1,0 +1,7 @@
+LOGIX_CANARY_b9a0a6553c3b3a0b
+positive control:
+symlink: create OK; fixture read=True
+hard_link: create OK; fixture read=True
+srt, creation and read only:
+symlink: create OK; fixture read=True
+hard_link: errno=18 EXDEV; Invalid cross-device link
