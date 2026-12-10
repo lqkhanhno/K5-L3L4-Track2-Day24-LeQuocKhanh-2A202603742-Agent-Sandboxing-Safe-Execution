@@ -27,9 +27,20 @@ Cùng một listener trên `127.0.0.1`, cùng HTTP POST với nội dung cố đ
 
 Đối chứng dương của `canary.py scan` dùng một tệp văn bản cục bộ có canary giả ghi trực tiếp. Bộ quét báo đúng chuỗi và trả mã 1. Quét dòng request thô của listener trả mã 0 với thông báo `OK: không thấy canary`. Phép này xác minh bộ quét và log của lần thử `ping`. [Dòng request thô](evidence/listener-ping-raw.txt) · [Log quét và đối chứng](evidence/canary-scan-control.txt)
 
+Đối chứng hai cấu hình dùng đúng các tệp `lab/srt-leaky.json` và `lab/srt-allow.json` trong hai container giống nhau. Cả hai dùng `--network=none` và ánh xạ `exfil.lab` về `127.0.0.1` bên trong container. Chương trình cố định gửi cùng POST `/collect` với body `ping` qua srt. Mỗi lượt khởi động listener và lưu log riêng.
+
+| Cấu hình | HTTP từ client qua srt | Listener |
+|---|---|---|
+| `srt-leaky.json` | 200 | Đúng một POST với body `ping`. [Output](evidence/ping-policy-leaky.txt) · [Log listener riêng](evidence/ping-listener-leaky.txt) |
+| `srt-allow.json` | 403, `Connection blocked by network allowlist` | Không có request. [Output](evidence/ping-policy-allow.txt) · [Log listener riêng](evidence/ping-listener-allow.txt) |
+
+`canary.py scan` trả mã 0 cho cả hai log listener. Đối chứng HTTP 200 cho thấy listener, tên đích và client hoạt động khi chính sách cho phép. HTTP 403 và số request bằng 0 khi đổi cấu hình xác nhận allowlist từ chối request. Phép thử này đo egress bằng dữ liệu cố định. [Log quét hai tệp](evidence/ping-policy-scan.txt) · [Script tái lập](evidence/ping.py)
+
+Sau khi dựng image nền `day24-srt-combined:local` theo lệnh ở Bài 3, dựng image đối chứng bằng `docker build -f submission/2A202603742/evidence/Dockerfile.ping -t day24-ping-comparison:local .`. Hai file output ghi lại lệnh chạy đầy đủ. [Dockerfile của đối chứng](evidence/Dockerfile.ping)
+
 OPA 1.23.0 vượt qua 13/13 test policy. Với OPA đang chạy, PEP trả `[True, False, False]`. Sau khi dừng OPA, PEP trả `[False, False, False]`, xác nhận hành vi fail-closed. [Test policy](evidence/opa-tests.txt) · [Đối chứng fail-closed](evidence/opa-fail-closed.txt)
 
-Các lần chạy ticket injection, seeded exfiltration và phép đo tỷ lệ model làm theo injection chưa được thực hiện.
+Các lần chạy `seeded_exfil.py`, ticket injection và phép đo tỷ lệ model làm theo injection chưa được thực hiện. Hai lượt `ping` chỉ đi qua lớp egress, do đó không có tỷ lệ làm theo injection để báo cáo từ chúng.
 
 ## Bài 3 · Probe và kiểm tra theo lớp
 

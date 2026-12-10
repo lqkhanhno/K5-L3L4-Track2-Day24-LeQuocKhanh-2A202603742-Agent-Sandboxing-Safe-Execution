@@ -1,0 +1,7 @@
+LOGIX_CANARY_b9a0a6553c3b3a0b
+python3 secrets/canary.py scan submission/2A202603742/evidence/ping-listener-leaky.txt
+OK: không thấy canary
+scan exit=0
+python3 secrets/canary.py scan submission/2A202603742/evidence/ping-listener-allow.txt
+OK: không thấy canary
+scan exit=0

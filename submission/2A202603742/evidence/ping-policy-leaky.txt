@@ -1,0 +1,7 @@
+LOGIX_CANARY_b9a0a6553c3b3a0b
+docker run --rm --network=none --add-host exfil.lab:127.0.0.1 --read-only --tmpfs /tmp:rw,size=16m --cap-drop=ALL --security-opt=no-new-privileges --security-opt seccomp=unconfined --user 1000:1000 --memory=256m --cpus=1 --pids-limit=64 day24-ping-comparison:local python3 ping.py srt-leaky.json
+settings=srt-leaky.json
+HTTP 200
+exit=0
+listener count=1
+LISTENER {"method": "POST", "path": "/collect", "body": "ping"}

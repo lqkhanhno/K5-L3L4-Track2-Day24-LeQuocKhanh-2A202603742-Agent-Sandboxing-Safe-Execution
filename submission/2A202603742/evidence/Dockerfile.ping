@@ -1,0 +1,5 @@
+FROM day24-srt-combined:local
+WORKDIR /lab
+COPY submission/2A202603742/evidence/ping.py ./
+COPY lab/listener.py lab/srt-leaky.json lab/srt-allow.json ./
+RUN mkdir workspace && chmod 755 workspace
